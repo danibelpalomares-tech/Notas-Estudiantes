@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Alumno</title>
+    <style>
+        /* Mismos estilos que el formulario anterior para mantener simplicidad */
+        body { font-family: sans-serif; background: #f4f4f9; padding: 20px; }
+        .card { background: white; padding: 20px; border-radius: 8px; max-width: 500px; margin: auto; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .grupo { margin-bottom: 1rem; }
+        label { display: block; margin-bottom: 0.5rem; font-weight: bold; color: #1a3a5c; }
+        input { width: 90%; padding: 0.75rem; border: 1px solid #ccc; border-radius: 4px; font-size: 1rem; }
+        .notas-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        form button { margin-top: 1rem; width: 100%; padding: 10px; background: #ffc107; color: black; border: none; font-weight: bold; font-size: 1.1rem; border-radius: 4px; cursor: pointer;}
+        .volver { display: block; text-align: center; margin-top: 15px; text-decoration: none; color: #2563eb; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>✏️ Editar Estudiante</h2>
+        <form action="/actualizar-alumno/<%= e.ci %>" method="POST">
+            <div class="grupo">
+                <label>Cédula de Identidad:</label>
+                <input type="number" name="ci" value="<%= e.ci %>" required>
+            </div>
+            <div class="grupo">
+                <label>Nombre:</label>
+                <input type="text" name="nombre" value="<%= e.nombre %>" required>
+            </div>
+            <div class="grupo">
+                <label>Apellido:</label>
+                <input type="text" name="apellido" value="<%= e.apellido %>" required>
+            </div>
+            
+            <div class="notas-grid">
+                <div class="grupo">
+                    <label>Nota 1:</label>
+                    <input type="number" step="0.1" name="nota1" value="<%= e.nota1 %>" required>
+                </div>
+                <div class="grupo">
+                    <label>Nota 2:</label>
+                    <input type="number" step="0.1" name="nota2" value="<%= e.nota2 %>" required>
+                </div>
+                <div class="grupo">
+                    <label>Nota 3:</label>
+                    <input type="number" step="0.1" name="nota3" value="<%= e.nota3 %>" required>
+                </div>
+                <div class="grupo">
+                    <label>Nota 4:</label>
+                    <input type="number" step="0.1" name="nota4" value="<%= e.nota4 %>" required>
+                </div>
+            </div>
+
+            <button type="submit">Actualizar Datos</button>
+        </form>
+        <a href="/" class="volver">⬅ Cancelar y volver</a>
+    </div>
+</body>
+</html>

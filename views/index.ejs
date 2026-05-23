@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Alumnos</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f4f9; padding: 20px; }
+        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 10px; border: 1px solid #ccc; text-align: center; }
+        th { background: #1a3a5c; color: white; }
+        .btn { padding: 5px 10px; text-decoration: none; border-radius: 4px; color: white; font-size: 0.9em; }
+        .btn-nuevo { background: #28a745; display: inline-block; margin-bottom: 15px; padding: 10px 15px; font-weight: bold; }
+        .btn-editar { background: #ffc107; color: #000; }
+        .btn-eliminar { background: #dc3545; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>🎓 Gestión de Notas</h1>
+        <a href="/nuevo-alumno" class="btn btn-nuevo">➕ Registrar Nuevo Alumno</a>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Cédula</th>
+                    <th>Nombre</th>
+                    <th>Apellido</th>
+                    <th>N1</th>
+                    <th>N2</th>
+                    <th>N3</th>
+                    <th>N4</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if (estudiantes.length > 0) { %>
+                    <% estudiantes.forEach(function(e) { %>
+                        <tr>
+                            <td><%= e.ci %></td>
+                            <td><%= e.nombre %></td>
+                            <td><%= e.apellido %></td>
+                            <td><%= e.nota1 %></td>
+                            <td><%= e.nota2 %></td>
+                            <td><%= e.nota3 %></td>
+                            <td><%= e.nota4 %></td>
+                            <td>
+                                <a href="/editar/<%= e.ci %>" class="btn btn-editar">Editar</a>
+                                <a href="/eliminar/<%= e.ci %>" class="btn btn-eliminar" onclick="return confirm('¿Seguro que deseas eliminar este registro?')">Eliminar</a>
+                            </td>
+                        </tr>
+                    <% }); %>
+                <% } else { %>
+                    <tr>
+                        <td colspan="8">No hay alumnos registrados.</td>
+                    </tr>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
