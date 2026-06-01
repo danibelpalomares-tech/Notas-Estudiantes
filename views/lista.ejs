@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Listado General</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+        body { font-family: 'Poppins', sans-serif; background: #0f172a; color: white; padding: 40px; margin: 0; }
+        .wrapper { max-width: 1100px; margin: 0 auto; }
+        .header-section { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        h2 { color: #38bdf8; margin: 0; font-size: 2rem; }
+        .btn-add { padding: 12px 20px; background: #10b981; color: white; text-decoration: none; border-radius: 10px; font-weight: 600; transition: 0.3s; }
+        .btn-add:hover { background: #059669; }
+        table { width: 100%; border-collapse: separate; border-spacing: 0 10px; background: transparent; }
+        th { background: #1e293b; color: #94a3b8; padding: 18px; text-transform: uppercase; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.5px; }
+        th:first-child { border-top-left-radius: 12px; border-bottom-left-radius: 12px; }
+        th:last-child { border-top-right-radius: 12px; border-bottom-right-radius: 12px; }
+        tr { background: #1e293b; transition: transform 0.2s; }
+        tr:hover { transform: scale(1.01); background: #243249; }
+        td { padding: 18px; text-align: center; color: #e2e8f0; font-size: 0.95rem; }
+        td:first-child { border-top-left-radius: 12px; border-bottom-left-radius: 12px; font-weight: 600; color: #38bdf8; }
+        td:last-child { border-top-right-radius: 12px; border-bottom-right-radius: 12px; }
+        .student-name { text-align: left; font-weight: 500; }
+        .badge-nota { background: #334155; padding: 6px 12px; border-radius: 8px; font-weight: 600; border: 1px solid #475569; }
+        .final-promedio { font-weight: 700; color: #a855f7; font-size: 1.1rem; }
+        .actions-cell { display: flex; justify-content: center; gap: 8px; }
+        .btn-crud { padding: 8px 14px; border-radius: 8px; text-decoration: none; font-size: 0.85rem; font-weight: 600; color: white; display: inline-flex; align-items: center; transition: 0.2s; }
+        .btn-edit { background: #f59e0b; }
+        .btn-edit:hover { background: #d97706; }
+        .btn-delete { background: #ef4444; }
+        .btn-delete:hover { background: #dc2626; }
+        .link-home { display: block; text-align: center; margin-top: 30px; color: #94a3b8; text-decoration: none; }
+        .link-home:hover { color: white; }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <div class="header-section">
+            <h2>📋 Registro General de Notas</h2>
+            <a href="/nuevo" class="btn-add">➕ Nuevo Estudiante</a>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Cédula</th>
+                    <th style="text-align: left;">Estudiante</th>
+                    <th>Nota 1</th>
+                    <th>Nota 2</th>
+                    <th>Nota 3</th>
+                    <th>Nota 4</th>
+                    <th>Promedio</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% alumnos.forEach(alumno => { %>
+                    <tr>
+                        <td><%= alumno.cedula %></td>
+                        <td class="student-name"><%= alumno.nombre %> <%= alumno.apellido %></td>
+                        <td><span class="badge-nota"><%= alumno.notas[0] %></span></td>
+                        <td><span class="badge-nota"><%= alumno.notas[1] %></span></td>
+                        <td><span class="badge-nota"><%= alumno.notas[2] %></span></td>
+                        <td><span class="badge-nota"><%= alumno.notas[3] %></span></td>
+                        <td class="final-promedio"><%= alumno.promedio %></td>
+                        <td class="actions-cell">
+                            <a href="/editar/<%= alumno.cedula %>" class="btn-crud btn-edit">✏️ Editar</a>
+                            <a href="/eliminar/<%= alumno.cedula %>" class="btn-crud btn-delete" onclick="return confirm('¿Seguro que deseas eliminar este registro?')">🗑️ Borrar</a>
+                        </td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+        <a href="/" class="link-home">⬅ Regresar al Inicio</a>
+    </div>
+</body>
+</html>

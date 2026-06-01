@@ -1,0 +1,38 @@
+[
+  {
+    "cedula": 32026099,
+    "nombre": "Danibel",
+    "apellido": "Palomares",
+    "notas": [
+      20,
+      16,
+      17,
+      19
+    ],
+    "promedio": "18.00"
+  },
+  {
+    "cedula": 27889799,
+    "nombre": "Miguel",
+    "apellido": "Ramirez",
+    "notas": [
+      20,
+      18,
+      19,
+      20
+    ],
+    "promedio": "19.25"
+  },
+  {
+    "cedula": 27889813,
+    "nombre": "Maria",
+    "apellido": "Lopez",
+    "notas": [
+      20,
+      18,
+      19,
+      19
+    ],
+    "promedio": "19.00"
+  }
+]
